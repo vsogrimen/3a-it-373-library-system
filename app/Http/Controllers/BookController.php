@@ -3,15 +3,50 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Book;
+use App\Http\Requests\StoreBookRequest;
 
 class BookController extends Controller
 {
     public function index()
     {
-        $books = [
-            ['title' => 'Noli Me Tangere', 'author' => 'Jose Rizal'],
-            ['title' => 'Florante at Laura', 'author' => 'Francisco Balagtas'],
-        ];
-        return view('books.index', ['books' => $books]);
+        $books = Book::orderBy('title')->paginate(10);
+        return view('books.index', compact('books'));
+    }
+
+    public function create()
+    {
+        return view('books.create');
+    }
+
+    public function store(StoreBookRequest $request)
+    {
+        Book::create($request->validated());
+        return redirect()->route('books.index')
+            ->with('success', 'Book added.');
+    }
+
+    public function show(Book $book)
+    {
+        return view('books.show', compact('book'));
+    }
+
+    public function edit(Book $book)
+    {
+        return view('books.edit', compact('book'));
+    }
+
+    public function update(StoreBookRequest $request, Book $book)
+    {
+        $book->update($request->validated());
+        return redirect()->route('books.index')
+            ->with('success', 'Book updated.');
+    }
+
+    public function destroy(Book $book)
+    {
+        $book->delete();
+        return redirect()->route('books.index')
+            ->with('success', 'Book deleted.');
     }
 }
