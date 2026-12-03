@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-        $this->call(BookSeeder::class);        // your sample books first
+        $this->call([CategorySeeder::class, BookSeeder::class]);
         Book::factory()->count(50)->create();
     }
 }

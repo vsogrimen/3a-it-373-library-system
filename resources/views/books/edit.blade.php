@@ -27,6 +27,21 @@
             <small>{{ $message }}</small>
         @enderror
 
+        <label>Category
+            <select name="category_id">
+                <option value="">-- Choose a category --</option>
+                @foreach ($categories as $category)
+                    <option value="{{ $category->id }}" @selected(old('category_id', isset($book) ? $book->category_id : null) == $category->id)>
+                        {{ $category->name }}
+                    </option>
+                @endforeach
+            </select>
+        </label>
+        @error('category_id')
+            <small>{{ $message }}</small>
+        @enderror
+
+
         <button type="submit">Update</button>
     </form>
 @endsection

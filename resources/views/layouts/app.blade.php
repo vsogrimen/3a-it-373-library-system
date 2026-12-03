@@ -18,7 +18,7 @@
     </nav>
     <main class="container">
         @if (session('success'))
-            <article class="alert alert-success">{{ session('success') }}</article>
+            <article role="alert" class="alert-success">{{ session('success') }}</article>
         @endif
         @yield('content')
     </main>

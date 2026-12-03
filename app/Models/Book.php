@@ -10,4 +10,9 @@ class Book extends Model
     use HasFactory;          // Laravel wrote this line - keep it
 
     protected $fillable = ['title', 'author', 'year'];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
 }

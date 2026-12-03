@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Book;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Models\Category;
 
 /**
  * @extends Factory<Book>
@@ -22,6 +23,7 @@ class BookFactory extends Factory
             'title'  => fake()->sentence(3),
             'author' => fake()->name(),
             'year'   => fake()->numberBetween(1900, 2026),
+            'category_id' => Category::inRandomOrder()->value('id'),
         ];
     }
 }
