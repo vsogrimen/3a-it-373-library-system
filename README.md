@@ -1,3 +1,64 @@
+# Library System – Functional Enhancements
+
+This project extends the original **3a-it-373-library-system** Laravel repository.
+
+## Added functionalities
+
+1. **Dashboard** – dynamically counts total, available, checked-out, and overdue books; displays recent loans.
+2. **Borrow and Return** – records the borrower and due date, prevents duplicate active loans, and restores availability on return.
+3. **Borrowing History** – records the book title, author, borrower, issuing and receiving staff, and dates; supports active/returned/overdue filters and search.
+4. **Advanced Book Filtering** – combines title/author search, category, and availability filters.
+5. **Overdue Tracking** – marks an outstanding loan overdue after its due date (the due date itself is still valid); displayed in the dashboard, book catalog, and loan history.
+
+Original login, registration, role permissions, book creation/editing/deletion, covers, categories, and pagination are retained. Only admins may delete books. Active loans must be returned before deletion, and completed loan history is preserved even if a book is deleted.
+
+Each catalog record represents one lendable book copy. The new migration adds a separate loans table; it does not remove existing records. App time zone is configurable with APP_TIMEZONE; new local setups default to Asia/Manila in the example configuration.
+
+## Run locally (Windows PowerShell / VS Code terminal)
+
+Use PHP 8.5 and Composer 2 (the versions used to verify this update), with the SQLite extension enabled. Open the extracted project folder containing artisan and composer.json. The existing Pico CSS is served directly, so the library pages do not need an npm build.
+
+For a **fresh copy**:
+```powershell
+composer install
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+if (!(Test-Path database/database.sqlite)) { New-Item database/database.sqlite -ItemType File }
+php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve
+```
+
+Open http://127.0.0.1:8000/books. For a new database seeded with the original project's demo accounts:
+
+| Role | Email | Demo password |
+| --- | --- | --- |
+| Administrator | admin@example.com | password |
+| Staff | staff@example.com | password |
+
+These are original local demo accounts only; do not use them in a public deployment. Registration is also available. The seeded books and categories are supplied by the original project.
+
+If upgrading an **existing** configured project, back up the database first, preserve the existing .env and application key, run composer install and php artisan migrate, and optionally set APP_TIMEZONE=Asia/Manila in .env. Do not reseed or run migrate:fresh on a database containing real data. Rolling back the new loans migration would delete loan history.
+
+## Demonstration
+
+- Log in, open Dashboard, and observe the counts.
+- Open Books, select a category and Available status, and choose a book.
+- Enter a fictional borrower name and select a due date. Confirm borrowing.
+- Check that the book becomes Borrowed, dashboard counts update, and its record appears in Borrowing History.
+- Return the book from its details or history page. The book becomes Available again, and the completed loan remains in history.
+- The Overdue filter selects past-due loans that have not been returned. A loan due today is not overdue.
+
+## Testing and submission
+
+Run `php artisan test` after setup. The feature tests check permissions, filters, borrowing/returning, duplicate borrowing and return prevention, overdue calculation, validation, history retention, and HTML escaping.
+
+Submit the source code, not the generated vendor directory or live database. Do not upload .env, database/database.sqlite, temporary logs, or real borrower records. If submitting on GitHub, fork the professor's original repository, copy the modified source files into a feature branch of the fork, commit, push, and open a pull request to the professor's main branch if requested. Do not push to the original repository unless granted permission.
+
+The original dependency lockfile is preserved. Review the existing Composer audit findings, account provisioning, and production configuration before public deployment. This is a local classroom project, not a production security review.
+
+---
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">

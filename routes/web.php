@@ -1,8 +1,10 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\BookController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LoanController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/register', [AuthController::class, 'showRegister'])
     ->name('register');
@@ -15,17 +17,17 @@ Route::post('/login', [AuthController::class, 'login'])
 Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
-
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::resource('books', BookController::class);
-
 Route::middleware('auth')->group(function () {
     Route::resource('books', BookController::class)
         ->except(['destroy']);
-    // any other route that changes data goes in here too
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/loans', [LoanController::class, 'index'])->name('loans.index');
+    Route::post('/books/{book}/borrow', [LoanController::class, 'store'])->name('loans.store');
+    Route::patch('/loans/{loan}/return', [LoanController::class, 'returnBook'])->name('loans.return');
 });
 
 Route::middleware(['auth', 'admin'])->group(function () {

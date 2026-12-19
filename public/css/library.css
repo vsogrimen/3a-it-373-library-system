@@ -1,0 +1,43 @@
+/* Extend the existing Pico layout; no new frontend dependencies. */
+.library-nav, .library-heading, .library-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+}
+.library-nav, .library-heading { justify-content: space-between; }
+.library-nav ul { flex-wrap: wrap; }
+.library-nav form, .library-actions form, td form { margin: 0; }
+.library-nav button, .library-actions button, .compact-button { margin: 0; }
+.library-nav a[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+.library-user { font-size: .85rem; }
+.library-heading { margin-bottom: 1rem; }
+.library-heading h1, .library-heading h2 { margin: 0; }
+.library-filters, .library-stats {
+    display: grid;
+    gap: .85rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+.library-stats { margin-bottom: 1.5rem; }
+.library-stats article { margin-bottom: 0; }
+.library-stats strong { display: block; font-size: 2.2rem; line-height: 1.25; margin: .35rem 0; }
+.library-stats a { font-size: .85rem; }
+.library-actions { margin-bottom: .4rem; }
+.library-actions a { white-space: nowrap; }
+td .library-actions { align-items: flex-start; margin-bottom: 0; }
+.library-pagination { display: flex; justify-content: center; align-items: center; gap: 1rem; margin: 1rem 0; }
+.library-pagination [aria-disabled="true"] { opacity: .5; }
+.library-book-detail { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; }
+.library-cover { max-width: 60px; object-fit: contain; }
+.cover-placeholder { font-size: .7rem; color: #596579; }
+.library-subtext { display: block; color: #596579; }
+.loan-status { display: inline-block; border-radius: 1rem; padding: .15rem .6rem; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.loan-status-available, .loan-status-returned { background: #e4f6ec; color: #14532d; }
+.loan-status-borrowed { background: #fff1d3; color: #854d0e; }
+.loan-status-overdue { background: #fee2e2; color: #991b1b; }
+.overdue-number { color: #991b1b; }
+.alert-success { border-left: 4px solid #16834e; }
+.alert-error { border-left: 4px solid #b91c1c; }
+.alert-error ul { margin-bottom: 0; }
+.compact-button { width: auto; padding: .3rem .55rem; font-size: .8rem; }
+@media (max-width: 700px) { .library-nav { gap: .2rem; } .library-heading h1 { font-size: 1.6rem; } }

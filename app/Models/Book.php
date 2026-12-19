@@ -4,12 +4,24 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Book extends Model
 {
     use HasFactory;          // Laravel wrote this line - keep it
 
     protected $fillable = ['title', 'author', 'year', 'cover', 'category_id'];
+
+    public function loans(): HasMany
+    {
+        return $this->hasMany(Loan::class);
+    }
+
+    public function activeLoan(): HasOne
+    {
+        return $this->hasOne(Loan::class, 'active_book_id');
+    }
 
     public function category()
     {
